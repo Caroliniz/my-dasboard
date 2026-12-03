@@ -6,6 +6,8 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import { Routes, Route } from 'react-router-dom';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ItemForm from './components/ItemForm.jsx';
+import NewItemPage from './pages/NewItemPage.jsx';
+import EditItemPage from './pages/EditItemPage.jsx';
 
 function App() {
 
@@ -21,7 +23,8 @@ function App() {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/lista" element={<ListPage />} />
-          <Route path="/novo" element={<ItemForm />} />
+          <Route path="/novo" element={<NewItemPage />} />
+          <Route path="/editar/:id" element={<EditItemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

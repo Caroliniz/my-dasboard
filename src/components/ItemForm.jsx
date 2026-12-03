@@ -4,39 +4,51 @@ import { Link } from 'react-router-dom'
 const inputClass =
   'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary focus:outline-none'
 
+function ItemForm({ 
+  onSave,
+  initialValues = null,
+  submitLabel = 'Salvar', }) {
+  const [title, setTitle] = useState(initialValues?.title ?? '')
+  const [evaluation, setEvaluation] = useState(
+    initialValues ? String(initialValues.evaluation) : '',
+  )
+  const [isCompleted, setIsCompleted] = useState(
+    initialValues?.isCompleted ?? false,
+  )
 
-function ItemForm({ onSave }) {
-  const [title, setTitle] = useState('')
-  const [evaluation, setEvaluation] = useState('')
-  const [isCompleted, setIsCompleted] = useState(false)
   const [errors, setErrors] = useState({
-      title: null,
-      evaluation: null,
-    })
+    title: null,
+    evaluation: null,
+  })
 
-function validate() {
+  function validate() {
     const newErrors = {
       title: null,
       evaluation: null,
     }
+
     if (title.trim() === '') {
       newErrors.title = 'Informe o nome do Anime.'
     } else if (title.trim().length < 2) {
       newErrors.title = 'O nome precisa de pelo menos 2 letras.'
     }
+
     if (evaluation === '') {
-      newErrors.evaluation = 'Que nota você da pra esse anime?.'
+      newErrors.evaluation = 'Que nota você dá para esse anime?'
     } else if (Number(evaluation) < 0 || Number(evaluation) > 5) {
-  newErrors.evaluation = 'A avaliação deve ser um número entre 0 e 5.';
+      newErrors.evaluation = 'A avaliação deve ser um número entre 0 e 5.'
     }
+
     return newErrors
   }
 
-function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault()
     const newErrors = validate()
     setErrors(newErrors)
+
     if (newErrors.title || newErrors.evaluation) return
+
     onSave({
       title: title.trim(),
       evaluation: Number(evaluation),
@@ -45,8 +57,7 @@ function handleSubmit(event) {
   }
 
   return (
-      <form onSubmit={handleSubmit} className="grid gap-4 md:max-w-xl">
-
+    <form onSubmit={handleSubmit} className="grid gap-4 md:max-w-xl">
       <div>
         <label htmlFor="anime-title" className="font-bold">
           Nome do anime
@@ -69,11 +80,13 @@ function handleSubmit(event) {
 
       <div>
         <label htmlFor="anime-hours" className="font-bold">
-          Horas jogadas
+          Avaliação (0 a 5)
         </label>
         <input
           id="anime-hours"
           type="number"
+          min="0"
+          max="5"
           value={evaluation}
           onChange={(event) => setEvaluation(event.target.value)}
           aria-invalid={Boolean(errors.evaluation)}
@@ -95,7 +108,7 @@ function handleSubmit(event) {
           onChange={(event) => setIsCompleted(event.target.checked)}
           className="size-5 accent-primary"
         />
-        <label htmlFor="anime-completed">Já zerei este jogo</label>
+        <label htmlFor="anime-completed">Já assisti este anime</label>
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
@@ -103,14 +116,14 @@ function handleSubmit(event) {
           type="submit"
           className="rounded-lg bg-primary px-4 py-2 font-bold text-background hover:opacity-90"
         >
-          Salvar
+          {submitLabel}
         </button>
         <Link to="/lista" className="text-muted hover:text-primary">
           Cancelar
         </Link>
       </div>
     </form>
-  );
+  )
 }
 
 export default ItemForm

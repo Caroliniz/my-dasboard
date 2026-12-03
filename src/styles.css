@@ -13,6 +13,13 @@
   --font-heading: "Trebuchet MS", sans-serif;
 }
 
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
 /* Barra de rolagem personalizada */
 .custom-scrollbar::-webkit-scrollbar {
   height: 6px;

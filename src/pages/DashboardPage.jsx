@@ -4,25 +4,27 @@ import Panel from "../components/Panel";
 import StatusBadge from "../components/StatusBadge";
 import SummaryCard from "../components/SummaryCard";
 import { useAnime } from '../context/AnimeContext.js';
-import { initialAnime } from '../data/animes';
 import { Link } from "react-router-dom";
 
 function DashboardPage() {
   const { animes } = useAnime();
 
-  {/*Sumario*/}
-  const totalHours = initialAnime.reduce(
-    (total, game) => total + game.hours,
+  // Resumo
+  const totalHours = animes.reduce(
+    (total, anime) => total + (anime.hours || 0),
     0,
   );
-  const completedCount = initialAnime.filter((anime) => anime.isCompleted).length;
+
+  const completedCount = animes.filter(
+    (anime) => anime.isCompleted
+  ).length;
 
   const summaryCards = [
-    { id: 'animes', title: 'Favoritados', value: initialAnime.length, icon: '💛' },
+    { id: 'animes', title: 'Favoritados', value: animes.length, icon: '💛' },
     { id: 'hours', title: 'Li', value: totalHours, icon: '⏱️' },
     {
       id: 'completed',
-      title: 'Concluidos',
+      title: 'Concluídos',
       value: completedCount,
       icon: '🏆',
       isHighlighted: true,
@@ -35,7 +37,8 @@ function DashboardPage() {
     },
   ];
 
-    const firstAnime = initialAnime.slice(0, 3);
+  // Somente animes já assistidos
+  const watchedAnimes = animes.filter((anime) => anime.isCompleted);
     return (
       <>
         {/*SUMARIO */}
@@ -60,7 +63,7 @@ function DashboardPage() {
           className="md:col-span-2 xl:min-h-80"
         >
           <div className="md:col-span-2 xl:min-h-80 flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory custom-scrollbar">
-            {firstAnime.map((anime) => (
+            {watchedAnimes.map((anime) => (
               <article key={anime.id} className="w-36 shrink-0 snap-start">
                 <img
                   src={anime.cover}

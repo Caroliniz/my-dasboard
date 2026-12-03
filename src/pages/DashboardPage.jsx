@@ -3,6 +3,7 @@ import InfoRow from "../components/InfoRow";
 import Panel from "../components/Panel";
 import StatusBadge from "../components/StatusBadge";
 import SummaryCard from "../components/SummaryCard";
+import ApiPanel from '../components/ApiPanel.jsx';
 import { useAnime } from '../context/AnimeContext.js';
 import { Link } from "react-router-dom";
 
@@ -136,6 +137,7 @@ function DashboardPage() {
         <Panel id="chart" title="Grafico" className="xl:min-h-80">
           <p className="text-muted">Em construção.</p>
         </Panel>
+        <ApiPanel />
       </>
     );
   }

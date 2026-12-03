@@ -63,17 +63,6 @@ function Menu() { {/*significa que ele recebe uma propriedade q será uma funç�
             Novo anime
           </NavLink>
         </li>
-        {/*<li>
-          <NavLink to="#highlight" onClick={closeMenu} className={linkClass}>
-            Assisitindo agora
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="#chart" onClick={closeMenu} className={linkClass}>
-            Gráfico
-          </NavLink>
-        </li>
-         + Lista (#list) e Gráfico (#chart), iguais */}
       </ul>
     </nav>
   );

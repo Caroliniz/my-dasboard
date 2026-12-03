@@ -5,7 +5,6 @@ import ListPage from './pages/ListPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import { Routes, Route } from 'react-router-dom';
 import DashboardPage from './pages/DashboardPage.jsx';
-import ItemForm from './components/ItemForm.jsx';
 import NewItemPage from './pages/NewItemPage.jsx';
 import EditItemPage from './pages/EditItemPage.jsx';
 

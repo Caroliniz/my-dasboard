@@ -4,6 +4,7 @@ import Panel from "../components/Panel";
 import StatusBadge from "../components/StatusBadge";
 import SummaryCard from "../components/SummaryCard";
 import ApiPanel from '../components/ApiPanel.jsx';
+import HoursChart from '../components/HoursChart.jsx';
 import { useAnime } from '../context/AnimeContext.js';
 import { Link } from "react-router-dom";
 
@@ -134,8 +135,8 @@ function DashboardPage() {
         </Panel>
 
         {/*GRAFICOS */}
-        <Panel id="chart" title="Grafico" className="xl:min-h-80">
-          <p className="text-muted">Em construção.</p>
+        <Panel id="chart" title="Horas assistidos" className="xl:min-h-80">
+          <HoursChart items={animes} />
         </Panel>
         <ApiPanel />
       </>

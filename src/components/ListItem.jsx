@@ -1,6 +1,7 @@
-import StatusBadge from './StatusBadge.jsx';
+import { Link } from 'react-router-dom'
+import StatusBadge from './StatusBadge.jsx'
 
-function ListItem({ title, temp, ep, isCompleted = false }) {
+function ListItem({ id, title, temp, ep, isCompleted = false, onDelete }) {
   return (
     <li
       className="flex flex-wrap items-center justify-between gap-2
@@ -12,16 +13,39 @@ function ListItem({ title, temp, ep, isCompleted = false }) {
           {title}
         </p>
         <p className="text-sm text-muted">
-          {' '}
           T{temp} E{ep} {isCompleted ? 'até zerar' : 'jogadas até agora'}
         </p>
       </div>
-      <StatusBadge
-        label={isCompleted ? 'Concluído' : 'Em andamento'}
-        isActive={!isCompleted}
-      />
+
+      <div className="flex items-center gap-3">
+        <StatusBadge
+          label={isCompleted ? 'Concluído' : 'Em andamento'}
+          isActive={!isCompleted}
+        />
+
+        {onDelete && (
+          <>
+            <Link
+              to={`/editar/${id}`}
+              aria-label={`Editar ${title}`}
+              className="text-sm font-bold text-primary hover:underline"
+            >
+              Editar
+            </Link>
+
+            <button
+              type="button"
+              onClick={onDelete}
+              aria-label={`Excluir ${title}`}
+              className="text-sm font-bold text-danger hover:underline"
+            >
+              Excluir
+            </button>
+          </>
+        )}
+      </div>
     </li>
-  );
+  )
 }
 
-export default ListItem;
+export default ListItem

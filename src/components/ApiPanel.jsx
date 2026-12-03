@@ -1,7 +1,7 @@
 import Panel from './Panel.jsx';
 import { useEffect, useState } from 'react';
 
-const API_URL = 'https://api.tenrai.org/v1/top/anime';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function ApiPanel() {
   const [items, setItems] = useState([]);
@@ -12,10 +12,11 @@ function ApiPanel() {
     const controller = new AbortController();
 
     async function loadItems() {
-      try {
-        const response = await fetch(API_URL, {
-          signal: controller.signal,
-        });
+       try {
+        if (!API_URL) {
+          throw new Error('VITE_API_URL não está configurada')
+        }
+        const response = await fetch(API_URL, { signal: controller.signal })
 
         if (!response.ok) {
           throw new Error(`A API respondeu com status ${response.status}`);

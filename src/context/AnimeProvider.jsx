@@ -6,10 +6,24 @@ function AnimeProvider({ children }) {
   const [animes, setAnime] = useState(initialAnime);
 
   function addAnime(newAnime) {
-    setAnime([...animes, newAnime]); {/*eu to espalhando os itens da lista para criar uma lista nova. NewAnime: adiciona o novo anime*/}
+    setAnime([...animes, newAnime]);
   }
 
-  const value = { animes, addAnime };
+  // Atualiza um anime existente
+  function updateAnime(id, changes) {
+    setAnime(
+      animes.map((anime) =>
+        anime.id === id ? { ...anime, ...changes } : anime
+      )
+    );
+  }
+
+  // Exclui um anime existente
+  function deleteAnime(id) {
+    setAnime(animes.filter((anime) => anime.id !== id));
+  }
+
+  const value = { animes, addAnime, updateAnime, deleteAnime };
 
   return <AnimeContext value={value}>{children}</AnimeContext>;
 }
